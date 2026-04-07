@@ -1,6 +1,6 @@
 .claude/*
 !.claude/skills/
-assets
+#assets
 screenshots
 .godot
 *.import
