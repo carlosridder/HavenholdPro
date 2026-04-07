@@ -1,9 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d2vw5jlwronlm"]
 
-[node name="root" type="Node2D" unique_id=243107238]
+[node name="root" type="Node2D" unique_id=515327552]
 
-[node name="IsometricMap" type="TileMapLayer" parent="." unique_id=37273774]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1614940793]
+zoom = Vector2(0.1, 0.1)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=668084458]
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2138493423]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1397709888]

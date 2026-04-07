@@ -1,0 +1,9 @@
+openai
+xai-sdk
+requests
+numpy
+pillow
+rembg
+pymatting
+onnxruntime-gpu
+nvidia-cudnn-cu12==9.*
