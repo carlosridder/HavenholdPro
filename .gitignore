@@ -1,6 +1,5 @@
 .claude/*
 !.claude/skills/
-CLAUDE.md
 assets
 screenshots
 .godot
