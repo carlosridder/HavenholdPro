@@ -39,7 +39,7 @@ visual-qa/*.md         # Gemini vision QA reports
 ```
 
 The working directory is the project root. NEVER `cd` — use relative paths for all commands.
-
+Avoid dynamically generating nodes for loading in the code, and ensure that all scenes can be visualized in the scene editor; if you think that dynamically generating is better, please send me a request.
 ## Limitations
 
 - No audio support

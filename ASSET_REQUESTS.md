@@ -21,10 +21,20 @@ Cute cartoon game art, Animal Crossing inspired, cozy warm aesthetic, soft paste
 | ID | 文件名 | 中文描述 | AI生成Prompt（**注意：每个prompt前必须加上面的【风格前缀】**） |
 |----|--------|----------|--------------|
 | T01 | tile_grass.png | 绿色草地，柔和色调 | Isometric grass tile, flat lighting no shadows, soft green color #7CB342, uniform color across entire tile, subtle grass texture, seamless edges for tiling, no border lines, consistent brightness throughout, transparent background |
-| T02 | tile_forest.png | 深绿色森林/树林 | Isometric forest tile, flat lighting no shadows, cluster of 3-4 round cartoon trees with dark green #558B2F foliage and brown trunks, trees grouped in center away from edges, seamless edges for tiling, no border lines, consistent brightness, transparent background |
-| T03 | tile_mountain.png | 灰色岩石山脉 | Isometric rocky mountain tile, flat lighting no shadows, gray-brown rocks #757575 with stone texture, seamless edges for tiling, rocks fade to edges smoothly, no border lines, consistent brightness throughout, transparent background |
-| T04 | tile_water.png | 蓝色水域，可有些波纹 | Isometric water tile, flat lighting no shadows, calm blue water #4FC3F7, subtle wave pattern that tiles seamlessly, uniform brightness, no border lines, consistent water texture across entire tile, transparent background |
-| T05 | tile_empty_lot.png | 浅棕色空地 | Isometric empty building lot, flat lighting no shadows, light brown dirt #D7CCC8, scattered small pebbles, seamless edges for tiling, uniform texture, no border lines, consistent brightness throughout, transparent background |
+| T02 | tile_water.png | 蓝色水域，可有些波纹 | Isometric water tile, flat lighting no shadows, calm blue water #4FC3F7, subtle wave pattern that tiles seamlessly, uniform brightness, no border lines, consistent water texture across entire tile, transparent background |
+| T03 | tile_empty_lot.png | 浅棕色空地 | Isometric empty building lot, flat lighting no shadows, light brown dirt #D7CCC8, scattered small pebbles, seamless edges for tiling, uniform texture, no border lines, consistent brightness throughout, transparent background |
+
+### 装饰物贴图 (Decorations - 放置在基础地块上的对象)
+格式: PNG 透明背景  
+**存放位置**: `assets/img/decorations/`  
+**生成尺寸**: 统一 1024x1024 像素，我会在 Godot 中自动缩放和对齐
+
+| ID | 文件名 | 中文描述 | AI生成Prompt（**注意：每个prompt前必须加上面的【风格前缀】**） |
+|----|--------|----------|--------------|
+| D01 | deco_tree_1.png | 圆形树冠的树 | Isometric cartoon tree, round lush green foliage #66BB6A with soft shading, brown trunk #8D6E63, simple cute shape, no ground shadow, centered in frame, Animal Crossing style, transparent background |
+| D02 | deco_tree_2.png | 深绿色松树/针叶树 | Isometric cartoon pine tree, dark green layered foliage #43A047, brown trunk, conical shape, simple cute style, no ground shadow, centered in frame, Animal Crossing style, transparent background |
+| D03 | deco_rock_1.png | 灰色大岩石 | Isometric cartoon rock, gray boulder #9E9E9E with subtle texture, simple rounded shape, no ground shadow, centered in frame, cute style, transparent background |
+| D04 | deco_rock_2.png | 棕色岩石堆 | Isometric pile of rocks, brown-gray stones #8D6E63, 2-3 rocks grouped together, simple cute style, no ground shadow, centered in frame, transparent background |
 
 ### 建筑贴图 (Buildings)
 格式: PNG 透明背景  
