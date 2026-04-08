@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b7xkqp3m4nwsa"]
+
+[ext_resource type="Script" path="res://scripts/resource_spot.gd" id="1_script"]
+
+[node name="ResourceSpot" type="Area2D" unique_id=351761548]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1544462084]
+polygon = PackedVector2Array(0, -75, 120, 0, 0, 75, -120, 0)

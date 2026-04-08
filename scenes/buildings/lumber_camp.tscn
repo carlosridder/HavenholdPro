@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bld_lumber_001"]
+
+[ext_resource type="Texture2D" uid="uid://c5r52njtk0cr3" path="res://assets/img/buildings/building_lumber_1k.png" id="1_tex"]
+
+[node name="LumberCamp" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+scale = Vector2(0.22, 0.22)
+offset = Vector2(0.0, -512.0)

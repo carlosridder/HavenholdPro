@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cjiciqsp1kcft"]
+
+[ext_resource type="Texture2D" uid="uid://cr3legrwuvkdx" path="res://assets/img/decorations/deco_tree_1_1k.png" id="1_a4uv2"]
+
+[node name="Tree" type="Node2D" unique_id=1789615542]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1691125489]
+texture = ExtResource("1_a4uv2")

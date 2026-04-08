@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://blddetail_001"]
+
+[ext_resource type="Script" path="res://scripts/building_detail.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.12, 0.1, 0.08, 0.97)
+border_color = Color(0.75, 0.58, 0.3, 1.0)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 18.0
+content_margin_bottom = 22.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_upgrade"]
+bg_color = Color(0.22, 0.32, 0.18, 1.0)
+border_color = Color(0.55, 0.78, 0.35, 1.0)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dismantle"]
+bg_color = Color(0.3, 0.14, 0.12, 1.0)
+border_color = Color(0.78, 0.35, 0.3, 1.0)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[node name="BuildingDetail" type="CanvasLayer"]
+layer = 96
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+color = Color(0.0, 0.0, 0.0, 0.3)
+mouse_filter = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(360, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 10
+
+[node name="TitleRow" type="HBoxContainer" parent="Panel/VBox"]
+
+[node name="Title" type="Label" parent="Panel/VBox/TitleRow"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1.0, 0.88, 0.45, 1.0)
+
+[node name="CloseBtn" type="Button" parent="Panel/VBox/TitleRow"]
+flat = true
+text = "✕"
+theme_override_colors/font_color = Color(0.75, 0.62, 0.5, 1.0)
+
+[node name="Sep1" type="HSeparator" parent="Panel/VBox"]
+theme_override_colors/color = Color(0.6, 0.48, 0.28, 0.6)
+
+[node name="DescLabel" type="Label" parent="Panel/VBox"]
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.75, 0.72, 0.65, 1.0)
+
+[node name="StatsLabel" type="Label" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.88, 0.84, 0.78, 1.0)
+
+[node name="Sep2" type="HSeparator" parent="Panel/VBox"]
+theme_override_colors/color = Color(0.6, 0.48, 0.28, 0.4)
+
+[node name="UpgradeCostLabel" type="Label" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.7, 0.88, 0.6, 1.0)
+
+[node name="ButtonRow" type="HBoxContainer" parent="Panel/VBox"]
+theme_override_constants/separation = 10
+
+[node name="UpgradeBtn" type="Button" parent="Panel/VBox/ButtonRow"]
+size_flags_horizontal = 3
+text = "升级"
+theme_override_styles/normal = SubResource("StyleBoxFlat_upgrade")
+theme_override_colors/font_color = Color(0.88, 1.0, 0.72, 1.0)
+
+[node name="DismantleBtn" type="Button" parent="Panel/VBox/ButtonRow"]
+text = "拆除"
+theme_override_styles/normal = SubResource("StyleBoxFlat_dismantle")
+theme_override_colors/font_color = Color(1.0, 0.72, 0.68, 1.0)

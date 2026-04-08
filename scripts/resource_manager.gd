@@ -11,23 +11,45 @@ var resources: Dictionary = {
 	"wood": 0,
 	"stone": 0,
 	"wheat": 0,
-	"rice": 0,
-	"corn": 0,
+	"rice": 20,
+	"corn": 20,
 	"cotton": 0,
 	"meat": 0,
 	"fish": 0,
 	"planks": 0,
 	"bread": 0,
 	"tech_points": 0,
-	"population": 0,
+	"population": 1,
 	"population_max": 2
 }
 
 var resource_limits: Dictionary = {}
 
+## 食物消耗优先级（高级在前）
+const _FOOD_PRIORITY: Array[String] = ["bread", "meat", "fish", "corn", "rice", "wheat"]
+
 func _ready() -> void:
 	for key in resources.keys():
 		resource_limits[key] = max_storage
+	TimeManager.tick.connect(_on_tick)
+
+func _on_tick(_day: int, _hour: int) -> void:
+	var needed: int = resources.get("population", 0)
+	if needed <= 0:
+		return
+	var remaining: int = needed
+	for food_type: String in _FOOD_PRIORITY:
+		if remaining <= 0:
+			break
+		var have: int = resources.get(food_type, 0)
+		if have <= 0:
+			continue
+		var consume: int = min(have, remaining)
+		resources[food_type] -= consume
+		remaining -= consume
+		resource_updated.emit(food_type, resources[food_type], get_resource_limit(food_type))
+	if remaining > 0:
+		food_depleted.emit()
 
 func get_resource(type: String) -> int:
 	return resources.get(type, 0)
@@ -76,5 +98,10 @@ func calculate_food_days() -> float:
 		return 999.0
 	return float(total_food) / consumption
 
+## 每游戏分钟（现实1秒）的食物消耗量
+func get_minute_food_consumption() -> int:
+	return resources.get("population", 0)
+
+## 每游戏天（1440分钟）的总消耗量
 func get_daily_food_consumption() -> int:
-	return resources.population * 10
+	return get_minute_food_consumption() * 1440

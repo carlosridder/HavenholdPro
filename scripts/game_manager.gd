@@ -5,12 +5,14 @@ signal building_selected(building)
 signal resource_changed(resource_type, amount)
 signal partner_hired(partner)
 signal game_state_changed(state)
+signal action_interrupted()
 
 enum GameState { IDLE, BUILDING, HARVESTING, RESEARCHING }
 
 var current_state: GameState = GameState.IDLE
 var selected_building: Node = null
 var current_action: String = ""
+var current_yield: Dictionary = {}
 
 func _ready() -> void:
 	pass
@@ -31,14 +33,16 @@ func can_perform_action(action: String) -> bool:
 
 func start_action(action: String) -> bool:
 	if not can_perform_action(action):
-		return false
+		action_interrupted.emit()
+		finish_action()
 	current_action = action
 	match action:
-		"build": set_game_state(GameState.BUILDING)
-		"harvest": set_game_state(GameState.HARVESTING)
+		"build":    set_game_state(GameState.BUILDING)
 		"research": set_game_state(GameState.RESEARCHING)
+		_:          set_game_state(GameState.HARVESTING)
 	return true
 
 func finish_action() -> void:
 	current_action = ""
+	current_yield = {}
 	set_game_state(GameState.IDLE)

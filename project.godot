@@ -18,11 +18,16 @@ config/features=PackedStringArray("4.6")
 
 GameManager="*res://scripts/game_manager.gd"
 ResourceManager="*res://scripts/resource_manager.gd"
+Tooltip="*res://scenes/ui/tooltip.tscn"
+TimeManager="*res://scripts/time_manager.gd"
+HUD="*res://scenes/ui/hud.tscn"
+BuildMenu="*res://scenes/ui/build_menu.tscn"
+BuildingDetail="*res://scenes/ui/building_detail.tscn"
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

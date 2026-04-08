@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bld_house_001"]
+
+[ext_resource type="Texture2D" uid="uid://charih6qqmfc1" path="res://assets/img/buildings/building_house_1k.png" id="1_tex"]
+
+[node name="House" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+scale = Vector2(0.22, 0.22)
+offset = Vector2(0.0, -512.0)

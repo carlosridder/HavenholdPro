@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b7kytm70l4byd"]
+
+[node name="Mine" type="Node2D" unique_id=1276333260]
+
+[node name="Body" type="Polygon2D" parent="." unique_id=929071679]
+scale = Vector2(1.8860806, 2.945175)
+color = Color(0.62, 0.62, 0.68, 1)
+polygon = PackedVector2Array(0, -60, 105, 0, 0, 60, -105, 0)
+
+[node name="Border" type="Line2D" parent="." unique_id=518459061]
+points = PackedVector2Array(0, -60, 105, 0, 0, 60, -105, 0, 0, -60)
+width = 2.0
+default_color = Color(0.42, 0.42, 0.5, 1)

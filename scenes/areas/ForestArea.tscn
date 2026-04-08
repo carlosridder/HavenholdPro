@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://co76wajst08a4"]
+
+[ext_resource type="Texture2D" uid="uid://cr3legrwuvkdx" path="res://assets/img/decorations/deco_tree_1_1k.png" id="1_tree1"]
+[ext_resource type="Texture2D" uid="uid://ds0ychp4fuio2" path="res://assets/img/decorations/deco_tree_2_1k.png" id="2_tree2"]
+[ext_resource type="Script" uid="uid://cxoevfet85mra" path="res://scripts/resource_spot.gd" id="3_script"]
+
+[node name="ForestArea" type="Node2D" unique_id=1928629899]
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1324511440]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=612833307]
+position = Vector2(-470, -308)
+texture = ExtResource("1_tree1")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Visuals" unique_id=1172160219]
+position = Vector2(340, -272)
+texture = ExtResource("2_tree2")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Visuals" unique_id=319205005]
+position = Vector2(-33, -416)
+texture = ExtResource("2_tree2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals" unique_id=1425583568]
+position = Vector2(-197, -163)
+texture = ExtResource("1_tree1")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Visuals" unique_id=1331483184]
+position = Vector2(105, -183)
+texture = ExtResource("1_tree1")
+
+[node name="ForestZone" type="Area2D" parent="." unique_id=100000004]
+position = Vector2(0, 188)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_script")
+spot_type = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ForestZone" unique_id=100000005]
+position = Vector2(10, -337)
+polygon = PackedVector2Array(-98, -528, 596, -90, 330, 355, -270, 398, -701, 14)

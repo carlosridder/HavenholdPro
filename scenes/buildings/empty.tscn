@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://n5xfginhc0t1"]
+
+[node name="Mine" type="Node2D" unique_id=2087880771]
+
+[node name="Body" type="Polygon2D" parent="." unique_id=1867027270]
+position = Vector2(-56, -80)
+color = Color(0.62, 0.62, 0.68, 1)
+polygon = PackedVector2Array(0, -60, 105, 0, 0, 60, -105, 0)

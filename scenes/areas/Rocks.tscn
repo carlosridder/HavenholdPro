@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://beywimacsxy3h"]
+
+[ext_resource type="Texture2D" uid="uid://d2n628uynwy3l" path="res://assets/img/decorations/deco_rock_1_1k.png" id="1_2ha12"]
+[ext_resource type="Script" uid="uid://cxoevfet85mra" path="res://scripts/resource_spot.gd" id="2_5r4cc"]
+
+[node name="Rocks" type="Node2D" unique_id=211583154]
+
+[node name="Visuals" type="Node2D" parent="." unique_id=329543569]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=1482145261]
+position = Vector2(-331, -144)
+texture = ExtResource("1_2ha12")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Visuals" unique_id=1940278482]
+position = Vector2(197, -196)
+texture = ExtResource("1_2ha12")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Visuals" unique_id=1169577394]
+texture = ExtResource("1_2ha12")
+
+[node name="RockZone" type="Area2D" parent="." unique_id=1238330818]
+position = Vector2(0, 188)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_5r4cc")
+spot_type = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RockZone" unique_id=614117326]
+position = Vector2(10, -337)
+polygon = PackedVector2Array(-386, -260, 207, -335, 596, -90, 330, 355, -270, 398, -701, 14)
