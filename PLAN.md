@@ -81,11 +81,11 @@
 - **Requirements:**
   - Write test/presentation.gd — a SceneTree script (extends SceneTree)
   - Showcase representative gameplay via simulated input or scripted animations:
-    - 展示等角地图和建筑布局
-    - 展示点击采集资源
-    - 展示建造建筑和升级
-    - 展示伙伴招募和工作
-    - 展示科技树解锁
+	- 展示等角地图和建筑布局
+	- 展示点击采集资源
+	- 展示建造建筑和升级
+	- 展示伙伴招募和工作
+	- 展示科技树解锁
   - ~900 frames at 30 FPS (30 seconds)
   - Use Video Capture from godot-capture (AVI via --write-movie, convert to MP4 with ffmpeg)
   - Output: screenshots/presentation/gameplay.mp4

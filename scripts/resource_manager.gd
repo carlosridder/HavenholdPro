@@ -8,16 +8,16 @@ signal storage_full(resource_type)
 @export var max_storage: int = 100
 
 var resources: Dictionary = {
-	"wood": 0,
-	"stone": 0,
-	"wheat": 0,
-	"rice": 20,
-	"corn": 20,
-	"cotton": 0,
-	"meat": 0,
-	"fish": 0,
-	"planks": 0,
-	"bread": 0,
+	"wood": 40,
+	"stone": 40,
+	"wheat": 40,
+	"rice": 40,
+	"corn": 40,
+	"cotton": 40,
+	"meat": 40,
+	"fish": 40,
+	"planks": 40,
+	"bread": 40,
 	"tech_points": 0,
 	"population": 1,
 	"population_max": 2
@@ -87,6 +87,13 @@ func spend_resources(costs: Dictionary) -> bool:
 	for type in costs.keys():
 		remove_resource(type, costs[type])
 	return true
+
+func adjust_storage_limit(amount: int) -> void:
+	for key in resource_limits.keys():
+		if key == "population" or key == "population_max":
+			continue
+		resource_limits[key] = max(0, resource_limits[key] + amount)
+		resource_updated.emit(key, resources.get(key, 0), resource_limits[key])
 
 func get_total_food() -> int:
 	return resources.wheat + resources.rice + resources.corn + resources.meat + resources.fish + resources.bread

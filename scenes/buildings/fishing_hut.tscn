@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://c56iq2rcxivvu"]
 
-[ext_resource type="Script" uid="uid://h7t3ylbibr36" path="res://scripts/building_area.gd" id="1_gxeor"]
 [ext_resource type="Texture2D" uid="uid://bbgkkrlf4eh8k" path="res://assets/img/buildings/building_fishing_1k.png" id="1_tex"]
 
-[node name="FishingHut" type="Node2D" unique_id=780978570]
-script = ExtResource("1_gxeor")
+[node name="FishingHut" type="Node2D"]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=789939081]
-scale = Vector2(0.22, 0.22)
+scale = Vector2(0.41, 0.41)
 texture = ExtResource("1_tex")
-offset = Vector2(0, -512)
+offset = Vector2(0, -219)

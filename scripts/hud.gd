@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var _food_toggle_label: Label     = $Panel/VBox/FoodToggle
 @onready var _food_detail_container: VBoxContainer = $Panel/VBox/FoodDetails
 @onready var _status_label: Label          = $Panel/VBox/StatusLabel
+@onready var _trade_btn: Button            = $Panel/VBox/TradeBtn
 
 const _FOOD_NODES: Array[Dictionary] = [
 	{ "key": "bread", "icon": "面包", "path": "Panel/VBox/FoodDetails/BreadLabel" },
@@ -50,6 +51,7 @@ func _ready() -> void:
 
 	_food_toggle_label.gui_input.connect(_on_food_toggle_input)
 	_panel.gui_input.connect(_on_panel_gui_input)
+	_trade_btn.pressed.connect(TradePanel.show_panel)
 
 	TimeManager.tick.connect(_on_tick)
 	ResourceManager.resource_updated.connect(_on_resource_updated)

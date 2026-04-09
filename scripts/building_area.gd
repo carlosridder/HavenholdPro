@@ -1,10 +1,10 @@
 extends Area2D
-## BuildingArea - 地图上可交互的建筑以及空地建造槽
+## BuildingArea - 空地建造槽以及已建建筑的交互区域
 
 enum BuildingType { HOUSE, FARM, LUMBER_CAMP, MINE, FISHING_HUT, WAREHOUSE, INN, EMPTY }
 
 @export var building_type: BuildingType = BuildingType.EMPTY
-	
+
 const _TOOLTIP_IDLE: Dictionary = {
 	BuildingType.HOUSE:       { "title": "房屋",   "body": "点击查看详情" },
 	BuildingType.FARM:        { "title": "农场",   "body": "点击查看详情" },
@@ -16,23 +16,19 @@ const _TOOLTIP_IDLE: Dictionary = {
 	BuildingType.EMPTY:       { "title": "空地",   "body": "点击选择建造" },
 }
 
-const _ACTION: Dictionary = {
-	BuildingType.HOUSE:       "house",
-	BuildingType.FARM:        "farm",
-	BuildingType.LUMBER_CAMP: "lumber_camp",
-	BuildingType.MINE:        "mine",
-	BuildingType.FISHING_HUT: "fishing_hut",
-}
-
-## 建筑产出（每 tick 产出量，tick 频率由 GameManager 控制）
 const _YIELD_PER_TICK: Dictionary = {
-	BuildingType.FARM:        { "wheat":  4.0, "rice": 4.0, "corn": 4.0 },
-	BuildingType.LUMBER_CAMP: { "wood":  5.0 },
-	BuildingType.MINE:		{ "stone": 4.0 },
-	BuildingType.FISHING_HUT: { "fish":  5.0 },
+	"farm":        { "wheat": 4.0, "rice": 4.0, "corn": 4.0 },
+	"lumber_camp": { "wood":  5.0 },
+	"mine":        { "stone": 4.0 },
+	"fishing_hut": { "fish":  5.0 },
 }
 
-## 建筑场景路径
+## 建筑一次性效果（每升一级触发一次，拆除时按当前等级全额撤销）
+const _BUILDING_EFFECTS: Dictionary = {
+	"house":     {"population_max": 2},
+	"warehouse": {"_storage": 50},
+}
+
 const _BUILDING_SCENES: Dictionary = {
 	"house":       "res://scenes/buildings/house.tscn",
 	"farm":        "res://scenes/buildings/farm.tscn",
@@ -51,6 +47,23 @@ func _ready() -> void:
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	input_event.connect(_on_input_event)
+	if building_type == BuildingType.EMPTY:
+		_setup_empty_visual()
+	TimeManager.tick.connect(_on_tick)
+
+func _get_collision_center() -> Vector2:
+	for child in get_children():
+		if child is CollisionPolygon2D:
+			var poly: PackedVector2Array = child.polygon
+			if poly.size() == 0:
+				return child.position
+			var center := Vector2.ZERO
+			for p in poly:
+				center += p
+			return child.position + center / poly.size()
+		elif child is CollisionShape2D:
+			return child.position
+	return Vector2.ZERO
 
 # ─── 鼠标提示 ───────────────────────────────────────────────
 
@@ -86,24 +99,36 @@ func _open_build_menu() -> void:
 
 func _open_building_detail() -> void:
 	Tooltip.hide_tooltip()
-	BuildingDetail.show_for_building(self, _building_id, _building_level)
+	if _building_id == "inn":
+		RecruitPanel.show_panel()
+	else:
+		BuildingDetail.show_for_building(self, _building_id, _building_level)
 
-# ─── 建造完成回调（由 BuildMenu 直接调用）─────────────────────
-func on_build_complete(building_id: String) -> void:
+# ─── 建造完成回调（由 BuildMenu 调用）──────────────────────
+
+func on_build_confirmed(building_id: String) -> void:
 	_building_id = building_id
-	for child in get_children():
-		if child is CollisionShape2D or child is CollisionPolygon2D:
-			child.disabled = true
-	if _empty_visual:
+	_building_level = 1
+
+	if is_instance_valid(_empty_visual):
 		_empty_visual.queue_free()
 		_empty_visual = null
 
-## 由 BuildingDetail 调用升级
+	_apply_building_effect(building_id)
+
+	if building_id in _BUILDING_SCENES:
+		var scene: PackedScene = load(_BUILDING_SCENES[building_id])
+		if scene:
+			var instance := scene.instantiate()
+			instance.position = _get_collision_center()
+			add_child(instance)
+
 func set_building_level(new_level: int) -> void:
+	_apply_building_effect(_building_id)
 	_building_level = new_level
 
-## 由 BuildingDetail 调用拆除
 func dismantle() -> void:
+	_remove_building_effect(_building_id, _building_level)
 	_building_id = ""
 	_building_level = 1
 	for child in get_children():
@@ -112,13 +137,56 @@ func dismantle() -> void:
 	for child in get_children():
 		if child is CollisionShape2D or child is CollisionPolygon2D:
 			child.disabled = false
+	_setup_empty_visual()
+
+func _apply_building_effect(building_id: String) -> void:
+	if not (building_id in _BUILDING_EFFECTS):
+		return
+	for key: String in _BUILDING_EFFECTS[building_id]:
+		var amount: int = _BUILDING_EFFECTS[building_id][key]
+		if key == "_storage":
+			ResourceManager.adjust_storage_limit(amount)
+		else:
+			ResourceManager.add_resource(key, amount)
+
+func _remove_building_effect(building_id: String, levels: int) -> void:
+	if not (building_id in _BUILDING_EFFECTS):
+		return
+	for key: String in _BUILDING_EFFECTS[building_id]:
+		var amount: int = _BUILDING_EFFECTS[building_id][key] * levels
+		if key == "_storage":
+			ResourceManager.adjust_storage_limit(-amount)
+		else:
+			ResourceManager.remove_resource(key, amount)
+
+# ─── 空地视觉指示器 ─────────────────────────────────────────
+
+func _setup_empty_visual() -> void:
+	var container := Node2D.new()
+	container.position = _get_collision_center()
+	_empty_visual = container
+	add_child(container)
+
+	var fill := Polygon2D.new()
+	fill.polygon = PackedVector2Array([
+		Vector2(0, -55), Vector2(100, 0), Vector2(0, 55), Vector2(-100, 0)
+	])
+	fill.color = Color(0.88, 0.78, 0.45, 0.08)
+	container.add_child(fill)
+
+	var outline := Line2D.new()
+	outline.points = PackedVector2Array([
+		Vector2(0, -55), Vector2(100, 0), Vector2(0, 55), Vector2(-100, 0), Vector2(0, -55)
+	])
+	outline.default_color = Color(0.88, 0.78, 0.45, 0.55)
+	outline.width = 1.5
+	container.add_child(outline)
+
+# ─── 建筑生产 tick ──────────────────────────────────────────
 
 func _on_tick(_day: int, _hour: int) -> void:
-	if _building_id == "":
+	if _building_id == "" or not (_building_id in _YIELD_PER_TICK):
 		return
-	var btype: BuildingType = building_type
-	if btype in _YIELD_PER_TICK:
-		var yields: Dictionary = _YIELD_PER_TICK[btype]
-		for resource_type in yields.keys():
-			var amount: float = yields[resource_type] * _building_level
-			ResourceManager.add_resource(resource_type, int(amount))
+	var yields: Dictionary = _YIELD_PER_TICK[_building_id]
+	for resource_type: String in yields.keys():
+		ResourceManager.add_resource(resource_type, int(yields[resource_type] * _building_level))

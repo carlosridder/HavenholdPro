@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c4ut746j214fs" path="res://scenes/tile_map_layer.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://co76wajst08a4" path="res://scenes/areas/ForestArea.tscn" id="2_forest"]
 [ext_resource type="Script" uid="uid://cxoevfet85mra" path="res://scripts/resource_spot.gd" id="4_script"]
+[ext_resource type="Script" uid="uid://bcs3gy6sr5ppq" path="res://scripts/building_area.gd" id="5_script"]
 [ext_resource type="PackedScene" uid="uid://beywimacsxy3h" path="res://scenes/areas/Rocks.tscn" id="5_tbgi4"]
 
 [node name="root" type="Node2D" unique_id=515327552]
@@ -34,8 +35,7 @@ polygon = PackedVector2Array(293, -506, 2038, 525, 1095, 1057, -637, 33)
 position = Vector2(-600, -900)
 collision_layer = 4
 collision_mask = 0
-script = ExtResource("4_script")
-spot_type = 4
+script = ExtResource("5_script")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ResourceZones/EmptyZone" unique_id=30096796]
 position = Vector2(578, 1735)
@@ -46,8 +46,7 @@ metadata/_edit_lock_ = true
 position = Vector2(-1200, -1800)
 collision_layer = 4
 collision_mask = 0
-script = ExtResource("4_script")
-spot_type = 4
+script = ExtResource("5_script")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ResourceZones/EmptyZone2" unique_id=1483431610]
 position = Vector2(839, 1524)
@@ -57,8 +56,7 @@ polygon = PackedVector2Array(96, 290, 364, 450, 96, 599, -165, 437)
 position = Vector2(-1800, -2700)
 collision_layer = 4
 collision_mask = 0
-script = ExtResource("4_script")
-spot_type = 4
+script = ExtResource("5_script")
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ResourceZones/EmptyZone3" unique_id=939194876]
@@ -69,8 +67,7 @@ polygon = PackedVector2Array(62, 102, 330, 253, 68, 404, -197, 249)
 position = Vector2(-2400, -3600)
 collision_layer = 4
 collision_mask = 0
-script = ExtResource("4_script")
-spot_type = 4
+script = ExtResource("5_script")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ResourceZones/EmptyZone4" unique_id=1721723257]
 position = Vector2(1551, 2459)

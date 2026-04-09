@@ -109,3 +109,12 @@ mouse_filter = 2
 text = "空闲"
 theme_override_font_sizes/font_size = 13
 theme_override_colors/font_color = Color(0.7, 0.85, 0.7, 1.0)
+
+[node name="Sep3" type="HSeparator" parent="Panel/VBox"]
+theme_override_colors/color = Color(0.6, 0.48, 0.28, 0.5)
+
+[node name="TradeBtn" type="Button" parent="Panel/VBox"]
+flat = false
+text = "⇄ 交易所"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1.0, 0.88, 0.45, 1.0)

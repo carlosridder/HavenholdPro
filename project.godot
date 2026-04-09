@@ -23,6 +23,8 @@ TimeManager="*res://scripts/time_manager.gd"
 HUD="*res://scenes/ui/hud.tscn"
 BuildMenu="*res://scenes/ui/build_menu.tscn"
 BuildingDetail="*res://scenes/ui/building_detail.tscn"
+TradePanel="*res://scenes/ui/trade_panel.tscn"
+RecruitPanel="*res://scenes/ui/recruit_panel.tscn"
 
 [display]
 
