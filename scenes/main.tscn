@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d2vw5jlwronlm"]
 
 [ext_resource type="PackedScene" uid="uid://c4ut746j214fs" path="res://scenes/tile_map_layer.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://gn7atcbsbffj" path="res://assets/img/decorations/deco_rock_1_1k.png" id="2_jyhfs"]
 
 [node name="root" type="Node2D" unique_id=515327552]
 
@@ -10,3 +11,7 @@ zoom = Vector2(0.5, 0.5)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1397709888]
 
 [node name="TileMapLayer" parent="." unique_id=1624418166 instance=ExtResource("1_o5qli")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1663860150]
+position = Vector2(40, -827)
+texture = ExtResource("2_jyhfs")
